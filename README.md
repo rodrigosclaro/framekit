@@ -6,7 +6,7 @@ FrameKit bridges the gap between heavy, complex open-source video editors and pr
 
 ## Status
 
-**Early Development (Pre-MVP)** — Currently bootstrapping the core architecture, timeline engine, and FFmpeg pipeline.
+**Early Development** — A working browser prototype is included (`index.html`): local import, preview, trim in/out points and local WebM export. The desktop MVP (Tauri + React + TypeScript + FFmpeg) is next.
 
 ## Why FrameKit?
 
@@ -24,6 +24,7 @@ FrameKit bridges the gap between heavy, complex open-source video editors and pr
 
 ## Roadmap
 
+- [x] Browser prototype: local import, preview, trim and export
 - [ ] Project setup (Tauri + React + TypeScript)
 - [ ] Basic media import and timeline state management
 - [ ] Trim, split, and reorder clips
@@ -34,7 +35,7 @@ FrameKit bridges the gap between heavy, complex open-source video editors and pr
 
 ## Contributing
 
-Contributions, ideas, and feedback are welcome! Once the initial MVP skeleton is live, we will publish a `CONTRIBUTING.md` with setup instructions and good first issues.
+Contributions, ideas, and feedback are welcome! See `CONTRIBUTING.md` and `ROADMAP.md` for good first issues and direction.
 
 In the meantime, feel free to open an issue to suggest features or discuss architecture.
 

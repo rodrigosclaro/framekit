@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FrameKit — local-first video editor</title>
+<style>body{font-family:system-ui;margin:0;background:#0b1220;color:#eef2ff}main{max-width:920px;margin:auto;padding:32px}video{width:100%;background:#000;border-radius:16px}button,input{font:inherit;padding:10px 14px;border-radius:10px;border:1px solid #334155}button{background:#facc15;color:#111827;font-weight:700;cursor:pointer}.row{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}label{display:grid;gap:6px}</style></head>
+<body><main><h1>FrameKit</h1><p>Lightweight, local-first, open-source video editing. Your media never leaves your computer.</p>
+<input id="file" type="file" accept="video/*"><div class="row"><video id="preview" controls></video></div>
+<div class="row"><label>Trim start (seconds)<input id="start" type="number" min="0" step="0.1" value="0"></label>
+<label>Trim end (seconds)<input id="end" type="number" min="0" step="0.1" value="0"></label>
+<button id="playTrim">Play trim</button><button id="export">Export trimmed WebM</button></div>
+<p id="status">Choose a video to begin. Prototype runs entirely in your browser.</p></main>
+<script>
+const file=document.querySelector('#file'),video=document.querySelector('#preview'),start=document.querySelector('#start'),end=document.querySelector('#end'),status=document.querySelector('#status');
+file.onchange=()=>{const f=file.files[0];if(!f)return;video.src=URL.createObjectURL(f);video.onloadedmetadata=()=>{end.value=video.duration.toFixed(1);status.textContent=`Loaded ${f.name} (${video.duration.toFixed(1)}s), locally.`}};
+document.querySelector('#playTrim').onclick=()=>{video.currentTime=+start.value;video.play();const stop=()=>{if(video.currentTime>=+end.value){video.pause();video.removeEventListener('timeupdate',stop)}};video.addEventListener('timeupdate',stop)};
+document.querySelector('#export').onclick=async()=>{if(!video.src)return;status.textContent='Exporting locally…';const stream=video.captureStream(),chunks=[],rec=new MediaRecorder(stream,{mimeType:'video/webm'});rec.ondataavailable=e=>chunks.push(e.data);rec.onstop=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(chunks,{type:'video/webm'}));a.download='framekit-trim.webm';a.click();status.textContent='Exported locally. No upload, no watermark.'};video.currentTime=+start.value;await video.play();rec.start();const stop=()=>{if(video.currentTime>=+end.value){video.pause();rec.stop();video.removeEventListener('timeupdate',stop)}};video.addEventListener('timeupdate',stop)};
+</script></body></html>
